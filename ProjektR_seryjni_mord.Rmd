@@ -1,0 +1,56 @@
+---
+title: "Analiza Profilu Seryjnych Morderców: <br>
+Geografia, Motywy i Skuteczność Organów Ścigania"
+author:
+  - name: "Małgorzata Mróz (184266)"
+  - name: "David Miśkowicz (184263)"
+affiliation:
+    address: "Inżynieria i Analiza Danych, Politechnika Rzeszowska"
+output: #pagedown::chrome_print("ProjektR_seryjni_mord.html")
+  iheiddown::iheiddown_poster:
+    self_contained: false
+---
+
+# Wstęp i Cel Zadania
+
+Celem zrealizowanego projektu była dogłębna analiza eksploracyjna (EDA) oraz ekstrakcja informacji z surowych danych dotyczących seryjnych morderców z całego świata. Wykorzystano w tym celu zbiory danych zawierające informacje o sprawcach, potwierdzonych i prawdopodobnych ofiarach, latach aktywności oraz notatkach kryminalistycznych. 
+
+Głównym założeniem było oczyszczenie danych z błędów zapisu (wieloznaczne formaty dat, znaki specjalne, niejednorodne nazewnictwo państw) przy użyciu wyrażeń regularnych (Regex) oraz przeprowadzenie analizy typu *text mining* w celu kategoryzacji motywów zbrodni i profili ofiar.
+
+# Metodologia i Oczyszczanie Danych
+
+Proces inżynierii danych obejmował kilka kluczowych kroków, które pozwoliły na przekształcenie nieustrukturyzowanego tekstu w mierzalne zmienne liczbowe:
+
+* **Standaryzacja dat:** Za pomocą funkcji `gsub()` i magnesów tekstowych wyekstrahowano z tekstów (np. "1980s", "late 1970") skrajne, czterocyfrowe lata aktywności, co pozwoliło na obliczenie dokładnego czasu trwania karier przestępczych.
+* **Text Mining:** Zastosowano zaawansowane wyszukiwanie wzorców (`grepl()` z parametrami granic słów `\\b`) w kolumnie notatek, co pozwoliło na stworzenie binarnych wektorów (0 i 1) oznaczających obecność danego motywu (np. gwałt, kradzież) lub typu ofiary w historii sprawcy.
+
+# Kluczowe Wnioski
+
+<div style="text-align: left; font-size: 0.9em;">
+Na podstawie przeprowadzonych transformacji i wizualizacji wyciągnięto następujące wnioski:
+
+1. **Efekt skali USA:** Zjawisko seryjnych morderstw jest w danych silnie zdominowane przez Stany Zjednoczone, co może wynikać bardziej z medialności i skrupulatności FBI w tworzeniu baz danych, niż z wyłącznej predyspozycji tego narodu do generowania sprawców.
+2. **Przewaga konkretnych motywów i ofiar:** Wyniki z *text miningu* udowadniają, że wśród najczęstszych dodatkowych motywów (poza samym zabójstwem) dominują przestępstwa na tle seksualnym, a grupą docelową najczęściej padającą ofiarą są kobiety oraz dzieci, co pokrywa się z psychologicznym profilem ofiar "łatwych celów".
+3. **Bezkarność systemowa:** Rekordziści w unikaniu sprawiedliwości potrafili operować w ukryciu przez kilkadziesiąt lat. Wskazuje to na ogromne braki w technikach śledczych i przepływie informacji przed erą powszechnego wykorzystywania badań DNA i zaawansowanych systemów komputerowych w kryminalistyce.
+4. **Skala zbrodni jednostki:** Analiza Top 10 morderców pokazuje przerażającą skuteczność pojedynczych sprawców. Brak zaawansowanych technik kryminalistycznych w ubiegłym stuleciu pozwalał jednostkom na akumulację dziesiątek ofiar, zanim organy ścigania w ogóle zorientowały się, że mają do czynienia z seryjnym mordercą.
+</div>
+
+# Rozkład Geograficzny i Wnioski
+
+Analiza państw (po ujednoliceniu nazw z członami spacyjnymi) pozwoliła na zidentyfikowanie regionów o największym natężeniu tego typu przestępczości.
+
+![Top 10 krajów z największą liczbą seryjnych morderców](wykres_geografia.png){width=100%}
+
+# Główne Motywy i Profil Ofiar
+
+Wizualizacja wyników algorytmu *text mining* wskazuje na wyraźne tendencje w zachowaniach sprawców. 
+
+![Częstotliwość występowania poszczególnych motywów i typów ofiar](wykres_motywy.png){width=100%}
+
+# Skuteczność Organów Ścigania i Najwięksi Zbrodniarze
+
+Zestawienie najkrwawszych zbrodniarzy oraz czasu ich bezkarności obnaża luki w systemach ścigania na przestrzeni dziesięcioleci.
+
+![Top 10 morderców pod kątem udowodnionych ofiar](Wykres_Top10_Mordercow.png){width=100%}
+
+![Najdłuższe kariery - lata spędzone na wolności bez konsekwencji](Wykres_Bezkarni.png){width=100%}

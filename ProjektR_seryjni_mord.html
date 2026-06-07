@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="generator" content="pandoc" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<!--
+Font-awesome icons ie github or twitter
+-->
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/brands.css" integrity="sha384-n9+6/aSqa9lBidZMRCQHTHKJscPq6NW4pCQBiMmHdUCvPN8ZOg2zJJTkC7WIezWv" crossorigin="anonymous">
+
+<!--
+Google fonts api stuff
+-->
+
+
+
+<title>Analiza Profilu Seryjnych Morderców:   Geografia, Motywy i Skuteczność Organów Ścigania</title>
+
+
+
+
+
+
+<!--
+Base CSS stylesheet
+-->
+
+<!--
+IHEID colors:
+  #ed2215 IHEID red, used as default main color
+  #800000 Dark red used for links
+-->
+
+<style>
+@page {
+size: 45in 38in;
+margin: 0;
+padding: 0;
+}
+body {
+margin: 0;
+font-size: 45px;
+width: 45in;
+height: 38in;
+padding: 0;
+text-align: justify;
+font-family: Palatino;
+}
+.poster_wrap {
+width: 45in;
+height: 38in;
+padding: 0cm;
+}
+.title_container {
+width: 100%;
+height: 15%;
+overflow: hidden;
+background-color: #ed2215;
+border: 0 solid #ed2215
+;
+}
+.logo_left {
+float: left;
+width: 10%;
+height: 100%;
+background-color: #ed2215;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.logo_right {
+float: right;
+width: 10%;
+height: 100%;
+background-color: #ed2215;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.poster_title {
+text-align: center;
+position: relative;
+float: left;
+width: 80%;
+height: 100%;
+color: #FFFFFF;
+top: 50%;
+transform: translateY(-50%);
+-webkit-transform: translateY(-50%);
+}
+#title {
+font-family: Palatino;
+}
+/* unvisited link */
+a:link {
+color: #800000;
+text-decoration: none;
+}
+.mybreak {
+  break-before: column;
+}
+/* visited link */
+a:visited {
+color: #800000;
+text-decoration: none;
+}
+
+/* mouse over link */
+a:hover {
+color: #800000;
+text-decoration: none;
+}
+
+/* selected link */
+a:active {
+color: #800000;
+text-decoration: none;
+}
+.poster_body {
+-webkit-column-count: 3; /* Chrome, Safari, Opera */
+-moz-column-count: 3; /* Firefox */
+column-count: 3;
+-webkit-column-fill: auto;
+-moz-column-fill: auto;
+column-fill: auto;
+-webkit-column-rule-width: 1mm;
+-moz-column-rule-width: 1mm;
+column-rule-width: 1mm;
+-webkit-column-rule-style: dashed;
+-moz-column-rule-style: dashed;
+column-rule-style: dashed;
+-webkit-column-rule-color: #ed2215;
+-moz-column-rule-color: #ed2215;
+column-rule-color: #ed2215;
+column-gap: 1em;
+padding-left: 0.5em;
+padding-right: 0.5em;
+height: 100%;
+color: #000000
+background-color: #ffffff;
+}
+.poster_title h1 {
+font-size: 75pt;
+margin: 0;
+border: 0;
+font-weight: normal;
+}
+.poster_body_wrap{
+width: 45in;
+height: calc(100% - 17%);
+padding-top: calc(38in * 0.01);
+padding-bottom: calc(38in * 0.01);
+background-color: #ffffff;
+}
+.poster_title h3 {
+color: #ffffff;
+font-size: 50pt;
+margin: 0;
+border: 0;
+font-weight: normal;
+}
+.poster_title h3 > sup {
+  font-size: 35pt;
+  margin-left: 0.02em;
+}
+.poster_title h5 {
+color: #FFFFFF;
+font-size: 35pt;
+margin: 0;
+border: 0;
+font-weight: normal;
+}
+img {
+margin-top: 0;
+margin-bottom: 0;
+}
+.section {
+  padding: 0.2em;
+}
+.poster_body h1 {
+text-align: center;
+color: #FFFFFF;
+font-size: 65pt;
+border: 2mm solid #ed2215;
+background-color: #ed2215;
+border-radius: 4mm 0mm;
+margin-top: 2mm;
+margin-bottom: 2mm;
+font-weight: normal;
+}
+.poster_body h2 {
+color: #000000;
+font-size: 40pt;
+padding-left: 4mm;
+font-weight: normal;
+}
+.span {
+width: 200%;
+}
+/* center align leaflet map,
+from https://stackoverflow.com/questions/52112119/center-leaflet-in-a-rmarkdown-document */
+.html-widget {
+margin: auto;
+position: sticky;
+margin-top: 2cm;
+margin-bottom: 2cm;
+}
+.leaflet.html-widget.html-widget-static-bound.leaflet-container.leaflet-touch.leaflet-fade-anim.leaflet-grab.leaflet-touch-drag.leaflet-touch-zoom {
+position: sticky;
+width: 100%;
+}
+pre.sourceCode.r, pre.sourceCode.python {
+background-color: #ffffff20;
+border: solid #800000 1mm;
+border-radius: 0.5em;
+padding: 4mm;
+margin: auto;
+margin-top: 1em;
+margin-bottom: 1em;
+/* align-items: center; */
+}
+div.sourceCode {
+background-color: transparent;
+width: 85%;
+margin-left: auto;
+margin-right: auto;
+}
+code.sourceCode.r, code.sourceCode.python {
+background-color: transparent;
+font-size: 20pt;
+border-radius: 2mm;
+}
+code {
+font-size: 0.75em;
+font-family: monospace;
+background-color: #80000024;
+color: #1C1C1C;
+padding: 1.2mm;
+line-height: 1;
+border-radius: 2mm;
+}
+.caption {
+font-size: 20pt;
+}
+.table caption {
+font-size: 20pt;
+padding-bottom: 3mm;
+
+}
+.poster_title code {
+font-size: 1em;
+}
+table {
+font-size: 40px;
+margin: auto;
+border-top: 3px solid #666;
+border-bottom: 3px solid #666;
+}
+table thead th {
+border-bottom: 3px solid #ddd;
+}
+td {
+padding: 8px;
+}
+th {
+padding: 15px;
+}
+caption {
+margin-bottom: 10px;
+}
+.poster_body p {
+margin-right: 4mm;
+margin-left: 4mm;
+margin-top: 6mm;
+margin-bottom: 10mm;
+color: #000000
+}
+.poster_body ol {
+margin-right: 4mm;
+margin-left: 4mm;
+}
+#ul {
+margin-right: 4mm;
+margin-left: 4mm;
+}
+.references p {
+font-size: 20pt;
+}
+.orcid img {
+  width: 1em;
+}
+</style>
+<!--
+Add custom stylesheet
+-->
+</head>
+
+<body>
+
+
+<div class="poster_wrap">
+<div class="title_container">
+<!-- Left Logo  -->
+<div class="logo_left">
+</div>
+<!-- Poster Title -->
+<div class= "poster_title">
+<h1 id="title">Analiza Profilu Seryjnych Morderców: <br> Geografia, Motywy i Skuteczność Organów Ścigania</h1>
+<h3 id="author">Małgorzata Mróz (184266)<sup></sup>, David Miśkowicz (184263)<sup></sup></h3>
+<h5 id="affiliation"><sup></sup> Inżynieria i Analiza Danych, Politechnika Rzeszowska</h5>
+</div>
+<!-- Right Logo  -->
+<div class="logo_right">
+</div>
+</div>
+
+<div class='poster_body_wrap'>
+<div class='poster_body'>
+<div id="wstęp-i-cel-zadania" class="section level1">
+<h1>Wstęp i Cel Zadania</h1>
+<p>Celem zrealizowanego projektu była dogłębna analiza eksploracyjna (EDA) oraz ekstrakcja informacji z surowych danych dotyczących seryjnych morderców z całego świata. Wykorzystano w tym celu zbiory danych zawierające informacje o sprawcach, potwierdzonych i prawdopodobnych ofiarach, latach aktywności oraz notatkach kryminalistycznych.</p>
+<p>Głównym założeniem było oczyszczenie danych z błędów zapisu (wieloznaczne formaty dat, znaki specjalne, niejednorodne nazewnictwo państw) przy użyciu wyrażeń regularnych (Regex) oraz przeprowadzenie analizy typu <em>text mining</em> w celu kategoryzacji motywów zbrodni i profili ofiar.</p>
+</div>
+<div id="metodologia-i-oczyszczanie-danych" class="section level1">
+<h1>Metodologia i Oczyszczanie Danych</h1>
+<p>Proces inżynierii danych obejmował kilka kluczowych kroków, które pozwoliły na przekształcenie nieustrukturyzowanego tekstu w mierzalne zmienne liczbowe:</p>
+<ul>
+<li><strong>Standaryzacja dat:</strong> Za pomocą funkcji <code>gsub()</code> i magnesów tekstowych wyekstrahowano z tekstów (np. “1980s”, “late 1970”) skrajne, czterocyfrowe lata aktywności, co pozwoliło na obliczenie dokładnego czasu trwania karier przestępczych.</li>
+<li><strong>Text Mining:</strong> Zastosowano zaawansowane wyszukiwanie wzorców (<code>grepl()</code> z parametrami granic słów <code>\\b</code>) w kolumnie notatek, co pozwoliło na stworzenie binarnych wektorów (0 i 1) oznaczających obecność danego motywu (np. gwałt, kradzież) lub typu ofiary w historii sprawcy.</li>
+</ul>
+</div>
+<div id="kluczowe-wnioski" class="section level1">
+<h1>Kluczowe Wnioski</h1>
+<div style="text-align: left; font-size: 0.9em;">
+<p>Na podstawie przeprowadzonych transformacji i wizualizacji wyciągnięto następujące wnioski:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Efekt skali USA:</strong> Zjawisko seryjnych morderstw jest w danych silnie zdominowane przez Stany Zjednoczone, co może wynikać bardziej z medialności i skrupulatności FBI w tworzeniu baz danych, niż z wyłącznej predyspozycji tego narodu do generowania sprawców.</li>
+<li><strong>Przewaga konkretnych motywów i ofiar:</strong> Wyniki z <em>text miningu</em> udowadniają, że wśród najczęstszych dodatkowych motywów (poza samym zabójstwem) dominują przestępstwa na tle seksualnym, a grupą docelową najczęściej padającą ofiarą są kobiety oraz dzieci, co pokrywa się z psychologicznym profilem ofiar “łatwych celów”.</li>
+<li><strong>Bezkarność systemowa:</strong> Rekordziści w unikaniu sprawiedliwości potrafili operować w ukryciu przez kilkadziesiąt lat. Wskazuje to na ogromne braki w technikach śledczych i przepływie informacji przed erą powszechnego wykorzystywania badań DNA i zaawansowanych systemów komputerowych w kryminalistyce.</li>
+<li><strong>Skala zbrodni jednostki:</strong> Analiza Top 10 morderców pokazuje przerażającą skuteczność pojedynczych sprawców. Brak zaawansowanych technik kryminalistycznych w ubiegłym stuleciu pozwalał jednostkom na akumulację dziesiątek ofiar, zanim organy ścigania w ogóle zorientowały się, że mają do czynienia z seryjnym mordercą.</li>
+</ol>
+</div>
+</div>
+<div id="rozkład-geograficzny-i-wnioski" class="section level1">
+<h1>Rozkład Geograficzny i Wnioski</h1>
+<p>Analiza państw (po ujednoliceniu nazw z członami spacyjnymi) pozwoliła na zidentyfikowanie regionów o największym natężeniu tego typu przestępczości.</p>
+<div class="float">
+<img src="wykres_geografia.png" style="width:100.0%" alt="Top 10 krajów z największą liczbą seryjnych morderców" />
+<div class="figcaption">Top 10 krajów z największą liczbą seryjnych morderców</div>
+</div>
+</div>
+<div id="główne-motywy-i-profil-ofiar" class="section level1">
+<h1>Główne Motywy i Profil Ofiar</h1>
+<p>Wizualizacja wyników algorytmu <em>text mining</em> wskazuje na wyraźne tendencje w zachowaniach sprawców.</p>
+<div class="float">
+<img src="wykres_motywy.png" style="width:100.0%" alt="Częstotliwość występowania poszczególnych motywów i typów ofiar" />
+<div class="figcaption">Częstotliwość występowania poszczególnych motywów i typów ofiar</div>
+</div>
+</div>
+<div id="skuteczność-organów-ścigania-i-najwięksi-zbrodniarze" class="section level1">
+<h1>Skuteczność Organów Ścigania i Najwięksi Zbrodniarze</h1>
+<p>Zestawienie najkrwawszych zbrodniarzy oraz czasu ich bezkarności obnaża luki w systemach ścigania na przestrzeni dziesięcioleci.</p>
+<div class="float">
+<img src="Wykres_Top10_Mordercow.png" style="width:100.0%" alt="Top 10 morderców pod kątem udowodnionych ofiar" />
+<div class="figcaption">Top 10 morderców pod kątem udowodnionych ofiar</div>
+</div>
+<div class="float">
+<img src="Wykres_Bezkarni.png" style="width:100.0%" alt="Najdłuższe kariery - lata spędzone na wolności bez konsekwencji" />
+<div class="figcaption">Najdłuższe kariery - lata spędzone na wolności bez konsekwencji</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+
+
+</body>
+</html>
