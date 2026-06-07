@@ -1,6 +1,5 @@
 library(writexl)
 library(stringi)
-setwd("C:/Users/malgo/Documents/studia/2 sem/R/projekt")
 # wczytujemy dane i laczymy w jedna tabele
 tab1 <- read.csv("5_to_14_victim_count.csv")
 tab2 <- read.csv("15_to_30_victim_count.csv")
@@ -39,7 +38,7 @@ png("wykres_motywy.png", width=800, height=600)
 par(mar = c(6, 4, 4, 2)) # zmieniamy margines zeby nie ucinalo
 barplot(as.matrix(suma[ , -1]), col="darkred", main="Najczęstsze motywy i ofiary", las=2)
 dev.off()
-# gdzie grasowalo najwiecej pojebow - bierzemy pod uwage tylko glowny kraj (pierwszy)
+# gdzie grasowalo najwiecej mordercow - bierzemy pod uwage tylko glowny kraj (pierwszy)
 # czyli trzeba zamienic nazwy gsub (zeby nie zostalo samo np United), wywalic spacje i co po niej, usunac _
 tabela_geo <- tabela
 tabela_geo$Country <- gsub("United Kingdom", "United_Kingdom", tabela_geo$Country)
@@ -56,7 +55,7 @@ tabela_geo$Country <- gsub("East Germany", "Germany", tabela_geo$Country)
 tabela_geo$Country <- gsub("German Empire", "Germany", tabela_geo$Country)
 tabela_geo$Country <- sub("\\s.*", "\\1", tabela_geo$Country)
 tabela_geo$Country <- gsub("_", " ", tabela_geo$Country)
-# robimy z tego tabele dla top 10: kraj, ile pojebow (malejaco)
+# robimy z tego tabele dla top 10: kraj, ile mordercow (malejaco)
 tabela_geo <- aggregate(tabela_geo$Name~tabela_geo$Country, data = tabela_geo, FUN = length)
 colnames(tabela_geo) <- c("Country", "Number of serial killers")
 tabela_geo <- tabela_geo[order(-tabela_geo$`Number of serial killers`),]

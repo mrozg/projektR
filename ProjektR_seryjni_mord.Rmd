@@ -6,7 +6,7 @@ author:
   - name: "David Miśkowicz (184263)"
 affiliation:
     address: "Inżynieria i Analiza Danych, Politechnika Rzeszowska"
-output: #pagedown::chrome_print("ProjektR_seryjni_mord.html")
+output: 
   iheiddown::iheiddown_poster:
     self_contained: false
 ---
